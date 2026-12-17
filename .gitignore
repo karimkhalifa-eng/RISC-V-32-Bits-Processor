@@ -1,0 +1,12 @@
+@"
+work/
+sim_lib/
+db/
+incremental_db/
+output_files/
+*.wlf
+*.mpf
+*.mti
+transcript
+modelsim.ini
+"@ | Out-File -Encoding utf8 .gitignore

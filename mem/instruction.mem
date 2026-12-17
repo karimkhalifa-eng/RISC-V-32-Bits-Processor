@@ -1,0 +1,36 @@
+20010005 // 0x00: addi 1 0 5           -> $1 = 5
+2002000A // 0x04: addi 2 0 10          -> $2 = 10
+00221820 // 0x08: add 3 1 2            -> $3 = 15
+00412022 // 0x0C: sub 4 2 1            -> $4 = 5
+00222824 // 0x10: and 5 1 2            -> $5 = 0
+00223025 // 0x14: or 6 1 2             -> $6 = 15
+30470006 // 0x18: andi 7 2 6           -> $7 = 2
+0022402A // 0x1C: slt 8 1 2            -> $8 = 1
+AC030000 // 0x20: sw 3 0 0             -> Mem[0] = 15
+8C090000 // 0x24: lw 9 0 0             -> $9 = 15
+11230001 // 0x28: beq 9 3 1            -> taken, skips next
+200A0063 // 0x2C: addi 10 0 99         -> skipped
+200A0007 // 0x30: addi 10 0 7          -> $10 = 7
+0041582A // 0x34: slt 11 2 1           -> $11 = 0 (10 < 5 false)
+00226022 // 0x38: sub 12 1 2           -> $12 = -5 (negative result)
+0181682A // 0x3C: slt 13 12 1          -> $13 = 1 (-5 < 5, signed)
+200EFFFF // 0x40: addi 14 0 -1         -> $14 = -1
+31CF8000 // 0x44: andi 15 14 0x8000    -> $15 = 0x8000 (andi zero-extends)
+10220001 // 0x48: beq 1 2 1            -> NOT taken (5 != 10)
+20100001 // 0x4C: addi 16 0 1          -> $16 = 1 (executes)
+AC030008 // 0x50: sw 3 0 8             -> Mem[2] = 15 (nonzero offset)
+2011000C // 0x54: addi 17 0 12         -> $17 = 12
+8E32FFFC // 0x58: lw 18 17 -4          -> $18 = Mem[8>>2] = 15 (negative offset)
+20000037 // 0x5C: addi 0 0 55          -> write to $0 must be ignored
+18000001 // 0x60: blez 0 1             -> $0 = 0 -> taken
+20140063 // 0x64: addi 20 0 99         -> skipped
+18200001 // 0x68: blez 1 1             -> $1 = 5 > 0 -> NOT taken
+20150001 // 0x6C: addi 21 0 1          -> $21 = 1 (executes)
+20160004 // 0x70: addi 22 0 4          -> $22 = 4
+AC030004 // 0x74: sw 3 0 4             -> Mem[1] = 15
+C2D70000 // 0x78: lwinc 23 22 0        -> $23 = Mem[4] = 15, $22 = 8
+C2D8FFFC // 0x7C: lwinc 24 22 -4       -> $24 = Mem[4] = 15, $22 = 12
+0C000023 // 0x80: jal SUB              -> $31 = return address, jump to SUB
+20190001 // 0x84: addi 25 0 1          -> $25 = 1 (runs after jr returns)
+08000022 // 0x88: j HALT               -> halt loop
+03E00008 // 0x8C: jr 31                -> return to caller
