@@ -17,6 +17,7 @@ module ex_mem_reg (
   input  logic [31:0] alu_result_in,    // ALU output / memory address
   input  logic [31:0] write_data_in,    // Forwarded Rt value for sw
   input  logic [4:0]  write_reg_in,     // Selected Rd or Rt from RegDst mux
+  
 // outputs
   output logic valid,
   output logic reg_write_out,
