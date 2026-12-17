@@ -10,3 +10,4 @@ output_files/
 transcript
 modelsim.ini
 "@ | Out-File -Encoding utf8 .gitignore
+phase2.qpf
