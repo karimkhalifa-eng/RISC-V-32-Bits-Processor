@@ -12,4 +12,3 @@ modelsim.ini
 "@ | Out-File -Encoding utf8 .gitignore
 phase2.qpf
 simulation commands
-
