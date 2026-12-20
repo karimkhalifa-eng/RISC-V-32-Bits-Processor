@@ -12,7 +12,7 @@ modelsim.ini
 "@ | Out-File -Encoding utf8 .gitignore
 phase2.qpf
 simulation commands
-simulation\questa\
+simulation/questa/
 c5_pin_model_dump.txt
 hazarddetectedprocessor.qws
 pipelinedprocessor.qws
