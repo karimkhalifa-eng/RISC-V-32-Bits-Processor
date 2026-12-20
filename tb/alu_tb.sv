@@ -17,9 +17,15 @@ int errors = 0;
 int total  = 0;
 
 alu dut(
-  .aluop(aluop_t), .alusrc(alusrc_t), .signextend(signextend_t),
-  .num_1(num_1_t), .num_2(num_2_t), .imm16(imm16_t),
-  .res(res_t), .zero(zero_t)
+    .aluop(aluop_t),
+    .alusrc(alusrc_t),
+    .blez(1'b0),
+    .signextend(signextend_t),
+    .num_1(num_1_t),
+    .num_2(num_2_t),
+    .imm16(imm16_t),
+    .res(res_t),
+    .zero(zero_t)
 );
 
 //Reference model
