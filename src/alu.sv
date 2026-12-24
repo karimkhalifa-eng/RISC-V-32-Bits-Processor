@@ -1,7 +1,7 @@
 module alu (
  input  logic [2:0]  aluop,
  input  logic alusrc,
- input   logic blez,     
+ input  logic blez,     
  input  logic signextend,
  input  logic [31:0] num_1,
  input  logic [31:0] num_2,

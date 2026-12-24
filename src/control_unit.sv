@@ -40,6 +40,7 @@ inst_valid = 1'b0;
 blez=1'b0;
 
 if (i_resetn) begin
+
 case (opcode)
 6'h00: begin // R-type and jr
 if (funct == 6'h08) begin // jr rs
@@ -50,6 +51,7 @@ reg_dst = 1'b1;
 aluimm = 1'b0;
 o_wreg = 1'b1; // assume valid; cleared below for unsupported funct
 inst_valid = 1'b1;
+
 case (funct)
 6'h20: aluop = 3'b000; // add
 6'h22: aluop = 3'b001; // sub

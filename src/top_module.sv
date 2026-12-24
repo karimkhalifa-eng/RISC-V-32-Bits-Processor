@@ -21,14 +21,15 @@ module top_module (
     logic mem_wb_flush;
 
     logic ex_redirect;
+    logic stall;
 
-    assign if_id_enable  = 1'b1;
+    assign if_id_enable  = !stall;
     assign id_ex_enable  = 1'b1;
     assign ex_mem_enable = 1'b1;
     assign mem_wb_enable = 1'b1;
 
     assign if_id_flush   = ex_redirect;
-    assign id_ex_flush   = ex_redirect;
+    assign id_ex_flush   = ex_redirect || stall;
     assign ex_mem_flush  = 1'b0;
     assign mem_wb_flush  = 1'b0;
 
@@ -51,6 +52,7 @@ module top_module (
     pc pc_inst (
         .clk     (clk),
         .reset   (reset),
+        .enable  (!stall),
         .next_pc (next_pc),
         .pc      (pc)
     );
@@ -274,6 +276,17 @@ module top_module (
         else if (id_ex_enable && !id_ex_flush)
             jump_addr26_ex <= jump_addr26_id;
     end
+
+    //===========================================================
+    // Hazard Detection (load-use stall)
+    //===========================================================
+    logic uses_rs, uses_rt;
+
+    assign uses_rs = (opcode_id != 6'h02) && (opcode_id != 6'h03);          // not j, jal
+    assign uses_rt = (opcode_id == 6'h00 && funct_id != 6'h08) ||           // R-type, not jr
+                     (opcode_id == 6'h04) || (opcode_id == 6'h2B);          // beq, sw
+    assign stall   = valid_ex && mem_read_ex && valid_id_ex_in && (rt_ex != 5'd0) &&
+                     ((uses_rs && rs_id == rt_ex) || (uses_rt && rt_id == rt_ex));
 
     //===========================================================
     // EX/MEM & MEM/WB Pipeline Declarations (needed for forwarding)
