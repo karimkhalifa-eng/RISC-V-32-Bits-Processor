@@ -44,10 +44,10 @@ module top_module (
     logic [31:0] ex_target_pc;
 
     assign pc_plus4_if = pc + 32'd4;
-    assign next_pc     = ex_redirect ? ex_target_pc : pc_plus4_if;
+    assign next_pc     = ex_redirect ? ex_target_pc : pc_plus4_if; //ex_redirect = 1: next_pc = ex_target_pc
 
-    assign debug_pc          = pc;
-    assign debug_instruction = inst_if;
+    assign debug_pc          = pc;      // Debug output: current PC
+    assign debug_instruction = inst_if; // Debug output: instruction at current PC
 
     pc pc_inst (
         .clk     (clk),
@@ -59,15 +59,15 @@ module top_module (
 
     inst_mem imem_inst (
         .address     (pc),
-        .instruction (inst_if)
+        .instruction (inst_if) // Debug output: instruction at current PC
     );
 
     //===========================================================
     // IF/ID Pipeline Register
     //===========================================================
-    logic [31:0] inst_id;
-    logic [31:0] pc_plus4_id;
-    logic        valid_if_id;
+    logic [31:0] inst_id; // Instruction in ID stage
+    logic [31:0] pc_plus4_id; // PC+4 in ID stage
+    logic        valid_if_id; 
 
     if_id_reg if_id_inst (
         .clk             (clk),
@@ -85,18 +85,18 @@ module top_module (
     // ID Stage Signals
     //===========================================================
     logic [5:0]  opcode_id;
-    logic [4:0]  rs_id;
+    logic [4:0]  rs_id; 
     logic [4:0]  rt_id;
     logic [4:0]  rd_id;
     logic [5:0]  funct_id;
     logic [15:0] imm16_id;
     logic [25:0] jump_addr26_id;
 
-    logic [31:0] rf_rdata1_id;
+    logic [31:0] rf_rdata1_id; // Register file read data 1
     logic [31:0] rf_rdata2_id;
-    logic [31:0] id_rs_val;
+    logic [31:0] id_rs_val; // ID stage rs value 1
     logic [31:0] id_rt_val;
-    logic [31:0] imm32_id;
+    logic [31:0] imm32_id; // Sign-extended immediate value
 
     logic [2:0]  aluop_id;
     logic        aluimm_id;
@@ -125,15 +125,16 @@ module top_module (
     logic [4:0]  wb_waddr2;
     logic [31:0] wb_wdata2;
 
-    assign opcode_id      = inst_id[31:26];
-    assign rs_id          = inst_id[25:21];
-    assign rt_id          = inst_id[20:16];
+    //Instruction decoding
+    assign opcode_id      = inst_id[31:26]; 
+    assign rs_id          = inst_id[25:21]; 
+    assign rt_id          = inst_id[20:16]; 
     assign rd_id          = inst_id[15:11];
-    assign funct_id       = inst_id[5:0];
-    assign imm16_id       = inst_id[15:0];
-    assign jump_addr26_id = inst_id[25:0];
+    assign funct_id       = inst_id[5:0]; 
+    assign imm16_id       = inst_id[15:0]; 
+    assign jump_addr26_id = inst_id[25:0]; 
 
-    assign imm32_id       = signext_id ? {{16{imm16_id[15]}}, imm16_id} : {16'b0, imm16_id};
+    assign imm32_id       = signext_id ? {{16{imm16_id[15]}}, imm16_id} : {16'b0, imm16_id}; // Sign-extend or zero-extend immediate value based on signext_id
     assign valid_id_ex_in = valid_if_id && inst_valid_id;
 
     control_unit cu_inst (
@@ -175,7 +176,7 @@ module top_module (
     // WB-to-ID write-through bypass so same-cycle WB writes are visible in ID
     always_comb begin
         id_rs_val = rf_rdata1_id;
-        if (wb_we2 && (wb_waddr2 != 5'd0) && (wb_waddr2 == rs_id))
+        if (wb_we2 && (wb_waddr2 != 5'd0) && (wb_waddr2 == rs_id)) //reject writes to $zero register 
             id_rs_val = wb_wdata2;
         else if (wb_we1 && (wb_waddr1 != 5'd0) && (wb_waddr1 == rs_id))
             id_rs_val = wb_wdata1;
@@ -350,8 +351,8 @@ module top_module (
     logic [31:0] alu_num2_ex;
 
     always_comb begin
-        mem_fwd1_we   = valid_mem && o_wreg_mem && !mem_read_mem && (write_reg_mem != 5'd0);
-        mem_fwd1_addr = write_reg_mem;
+        mem_fwd1_we   = valid_mem && o_wreg_mem && !mem_read_mem && (write_reg_mem != 5'd0); 
+        mem_fwd1_addr = write_reg_mem; 
         mem_fwd1_data = jal_mem ? pc_plus4_mem : alu_res_mem;
 
         mem_fwd2_we   = valid_mem && o_wreg_mem && lwinc_mem && (write_reg_2_mem != 5'd0);

@@ -1,4 +1,4 @@
-@"
+﻿@"
 work/
 sim_lib/
 db/
@@ -21,3 +21,6 @@ c5_pin*
 *.mpf
 2026-12-18-Note-03-26.xopp
 coa_project.mpf_new
+my_processor.drawio
+
+*.drawio
