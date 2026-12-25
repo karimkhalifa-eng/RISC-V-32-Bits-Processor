@@ -12,7 +12,7 @@ module inst_mem (
         for (int i = 0; i < 64; i++)
             insts[i] = 32'd0;
 
-       $readmemh("../../mem/instruction.mem", insts);
+       $readmemh("mem/instruction.mem", insts);
     end
 
 endmodule
